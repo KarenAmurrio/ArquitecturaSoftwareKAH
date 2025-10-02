@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // User::factory(10)->create();
+
+        $this->call([
+            CursoSeeder::class,  
+            PersonaSeeder::class,
+            InscripcionSeeder::class]); 
+
+            User::factory()->create([
+'name' => 'Administrador',
+'email' => 'admin@cursos.com',
+'password' => bcrypt('admin123'),
+'role' => 'admin'
+]);
+    }
+}
